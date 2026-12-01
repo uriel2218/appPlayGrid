@@ -1,0 +1,261 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "PlayGrid Firebase Cloud Functions API",
+    "description": "Colección completa para probar el CRUD de Firestore (Productos, Artesanos, Transacciones, Ventas) a través de Firebase Cloud Functions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5001/playgrid-app/us-central1/api",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "REMPLAZAR_CON_ID",
+      "type": "string"
+    },
+    {
+      "key": "artesanoId",
+      "value": "REMPLAZAR_CON_ID",
+      "type": "string"
+    },
+    {
+      "key": "transaccionId",
+      "value": "REMPLAZAR_CON_ID",
+      "type": "string"
+    },
+    {
+      "key": "ventaId",
+      "value": "REMPLAZAR_CON_ID",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Listar Productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/productos", "host": ["{{baseUrl}}"], "path": ["productos"] }
+          }
+        },
+        {
+          "name": "Obtener Producto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/productos/{{productoId}}", "host": ["{{baseUrl}}"], "path": ["productos", "{{productoId}}"] }
+          }
+        },
+        {
+          "name": "Crear Producto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Alebrije de Madera\",\n  \"descripcion\": \"Tallado a mano en madera de copal con pintura fina\",\n  \"precio\": 850.00,\n  \"stock\": 10,\n  \"categoria\": \"Escultura\",\n  \"artesanoId\": \"art_oaxaca_01\",\n  \"imagenUrl\": \"https://ejemplo.com/alebrije.jpg\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/productos", "host": ["{{baseUrl}}"], "path": ["productos"] }
+          }
+        },
+        {
+          "name": "Actualizar Producto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"precio\": 900.00,\n  \"stock\": 8\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/productos/{{productoId}}", "host": ["{{baseUrl}}"], "path": ["productos", "{{productoId}}"] }
+          }
+        },
+        {
+          "name": "Eliminar Producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/productos/{{productoId}}", "host": ["{{baseUrl}}"], "path": ["productos", "{{productoId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artesanos",
+      "item": [
+        {
+          "name": "Listar Artesanos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/artesanos", "host": ["{{baseUrl}}"], "path": ["artesanos"] }
+          }
+        },
+        {
+          "name": "Obtener Artesano por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/artesanos/{{artesanoId}}", "host": ["{{baseUrl}}"], "path": ["artesanos", "{{artesanoId}}"] }
+          }
+        },
+        {
+          "name": "Crear Artesano",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"email\": \"juan.perez@artesanos.org\",\n  \"telefono\": \"+529511234567\",\n  \"region\": \"San Martín Tilcajete, Oaxaca\",\n  \"biografia\": \"Artesano especializado en el tallado tradicional en copal.\",\n  \"especialidad\": \"Talla en madera\",\n  \"activo\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/artesanos", "host": ["{{baseUrl}}"], "path": ["artesanos"] }
+          }
+        },
+        {
+          "name": "Actualizar Artesano",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"+529519876543\",\n  \"especialidad\": \"Alebrijes gigantes y miniaturas\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/artesanos/{{artesanoId}}", "host": ["{{baseUrl}}"], "path": ["artesanos", "{{artesanoId}}"] }
+          }
+        },
+        {
+          "name": "Eliminar Artesano",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/artesanos/{{artesanoId}}", "host": ["{{baseUrl}}"], "path": ["artesanos", "{{artesanoId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transacciones",
+      "item": [
+        {
+          "name": "Listar Transacciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/transacciones", "host": ["{{baseUrl}}"], "path": ["transacciones"] }
+          }
+        },
+        {
+          "name": "Obtener Transacción por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/transacciones/{{transaccionId}}", "host": ["{{baseUrl}}"], "path": ["transacciones", "{{transaccionId}}"] }
+          }
+        },
+        {
+          "name": "Registrar Transacción",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": \"user_1001\",\n  \"monto\": 1700.00,\n  \"metodoPago\": \"Tarjeta de Crédito\",\n  \"estado\": \"COMPLETADO\",\n  \"referencia\": \"PAY-2026-0001\",\n  \"detalles\": {\n    \"banco\": \"BBVA\",\n    \"autorizacion\": \"882910\"\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/transacciones", "host": ["{{baseUrl}}"], "path": ["transacciones"] }
+          }
+        },
+        {
+          "name": "Actualizar Transacción",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"REEMBOLSADO\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/transacciones/{{transaccionId}}", "host": ["{{baseUrl}}"], "path": ["transacciones", "{{transaccionId}}"] }
+          }
+        },
+        {
+          "name": "Eliminar Transacción",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/transacciones/{{transaccionId}}", "host": ["{{baseUrl}}"], "path": ["transacciones", "{{transaccionId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ventas",
+      "item": [
+        {
+          "name": "Listar Ventas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/ventas", "host": ["{{baseUrl}}"], "path": ["ventas"] }
+          }
+        },
+        {
+          "name": "Obtener Venta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/ventas/{{ventaId}}", "host": ["{{baseUrl}}"], "path": ["ventas", "{{ventaId}}"] }
+          }
+        },
+        {
+          "name": "Registrar Venta",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"cli_3301\",\n  \"artesanoId\": \"art_oaxaca_01\",\n  \"productos\": [\n    {\n      \"productoId\": \"prod_501\",\n      \"cantidad\": 2,\n      \"precioUnitario\": 850.00\n    }\n  ],\n  \"total\": 1700.00,\n  \"estadoVenta\": \"ENVIADO\",\n  \"direccionEnvio\": \"Calle de la Amargura 45, Col. Centro, Oaxaca\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ventas", "host": ["{{baseUrl}}"], "path": ["ventas"] }
+          }
+        },
+        {
+          "name": "Actualizar Venta",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estadoVenta\": \"ENTREGADO\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ventas/{{ventaId}}", "host": ["{{baseUrl}}"], "path": ["ventas", "{{ventaId}}"] }
+          }
+        },
+        {
+          "name": "Eliminar Venta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/ventas/{{ventaId}}", "host": ["{{baseUrl}}"], "path": ["ventas", "{{ventaId}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}
