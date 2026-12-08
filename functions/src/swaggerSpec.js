@@ -7,11 +7,11 @@ const swaggerDocument = {
   },
   servers: [
     {
-      url: 'http://localhost:5001/playgrid-app/us-central1/api',
+      url: 'http://localhost:5001/playgrid-f16fa/us-central1/api',
       description: 'Servidor Local (Firebase Emulator)'
     },
     {
-      url: 'https://us-central1-playgrid-app.cloudfunctions.net/api',
+      url: 'https://us-central1-playgrid-f16fa.cloudfunctions.net/api',
       description: 'Servidor de Producción (Firebase Cloud Functions)'
     }
   ],
