@@ -4,52 +4,59 @@ protocol LoginView: AnyObject {
     func showEmailError(message: String?)
     func showPasswordError(message: String?)
     func setLoginButtonEnabled(_ isEnabled: Bool)
-    func manageLoader(_ isLoading: Bool)}
+    func showLoading()
+    func hideLoading()
+    func showErrorAlert(message: String)
 }
 
 final class LoginPresenter {
     weak var view: LoginView?
-    private let onLoginSuccess: () -> Void
+    private let authRepository: FirebaseAuthRepositoryProtocol
     private let validator: LoginValidatorProtocol
-    private let authRepository: AuthRepositoryProtocol
+    private let onLoginSuccess: () -> Void
     
-    init(onLoginSuccess: @escaping () -> Void,
-         validator: LoginValidatorProtocol,
-    authRepository: AuthRepositoryProtocol) {
-        self.onLoginSuccess = onLoginSuccess
+    init(authRepository: FirebaseAuthRepositoryProtocol = FirebaseAuthRepository(),
+         validator: LoginValidatorProtocol = LoginValidator(),
+         onLoginSuccess: @escaping () -> Void) {
+        self.authRepository = authRepository
         self.validator = validator
+        self.onLoginSuccess = onLoginSuccess
     }
     
     func emailDidEndEditing(_ email: String) {
-        view?.showEmailError(message: validator.validateEmail(email)?.message)
+        let error = validator.validateEmail(email)
+        view?.showEmailError(message: error?.message)
     }
     
     func passwordDidEndEditing(_ password: String) {
-        view?.showPasswordError(message: validator.validatePassword(password)?.message)
+        let error = validator.validatePassword(password)
+        view?.showPasswordError(message: error?.message)
     }
     
     func fieldsDidChange(email: String, password: String) {
-        let isFormValid = validator.validateEmail(email) == nil && validator.validatePassword(password) == nil
-        view?.setLoginButtonEnabled(isFormValid)
+        let isEmailValid = validator.validateEmail(email) == nil
+        let isPasswordValid = validator.validatePassword(password) == nil
+        view?.setLoginButtonEnabled(isEmailValid && isPasswordValid)
     }
     
-    func requestLogin(email: String, password: String) {
-        view?.manageLoader(true)
-        Task { @MainActor [weak self] in
-            guard let self = self else { return }
+    @MainActor
+    func login(email: String, password: String) {
+        guard validator.validateEmail(email) == nil,
+              validator.validatePassword(password) == nil else {
+            return
+        }
+        
+        view?.showLoading()
+        Task {
             do {
-                let user = try await self.authRepository.signUp(email: <#T##String#>, password: password)
-                self.view?.manageLoader(false)
-                self.onLoginSuccess()
+                _ = try await authRepository.signIn(email: email, password: password)
+                view?.hideLoading()
+                onLoginSuccess()
             } catch {
-                self.view?.manageLoader(false)
-                self.view?.showEmailError(message: error.localizedDescription )
+                view?.hideLoading()
+                let errorMessage = (error as? AuthError)?.errorDescription ?? error.localizedDescription
+                view?.showErrorAlert(message: errorMessage)
             }
-
         }
     }
 }
-
-//SE NECESITAN ARREGLAR ERRORES
-
-// password : password para nosotros es String

@@ -6,11 +6,13 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var loginButton: UIButton!
     @IBOutlet weak var passwordErrorLabel: UILabel!
     @IBOutlet weak var emailErrorLabel: UILabel!
+    
     private let presenter: LoginPresenter
     
     init(presenter: LoginPresenter) {
         self.presenter = presenter
         super.init(nibName: "LoginViewController", bundle: nil)
+        self.presenter.view = self
     }
     
     required init?(coder: NSCoder) {
@@ -22,79 +24,65 @@ class LoginViewController: UIViewController {
         setupView()
     }
     
-    func setupView() {
-        emailTextField.delegate = self
-        passwordTextField.delegate = self
+    private func setupView() {
+        emailTextField?.delegate = self
+        passwordTextField?.delegate = self
         
-        emailTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
-        passwordTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
+        emailTextField?.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
+        passwordTextField?.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
         
+        loginButton?.isEnabled = false
+        loginButton?.addTarget(self, action: #selector(requestLogin(_:)), for: .touchUpInside)
     }
     
     @objc private func textDidChange() {
-        presenter.fieldsDidChange(email: emailTextField.text ?? "",
-                                  password: passwordTextField.text ?? "")
-    }
-
-    @IBAction func requestLogin(_ sender: UIButton) {
-<<<<<<< HEAD
-        presenter.requestLogin(email: emailTextField.text ?? "", password: passwordTextField.text ?? "".text)
-=======
-            presenter.requestLogin()
->>>>>>> 66454d1415597a333433a87754efc8aba4962383
+        presenter.fieldsDidChange(email: emailTextField?.text ?? "",
+                                  password: passwordTextField?.text ?? "")
     }
     
+    @IBAction func requestLogin(_ sender: UIButton) {
+        view.endEditing(true)
+        presenter.login(email: emailTextField?.text ?? "",
+                        password: passwordTextField?.text ?? "")
+    }
 }
 
-
-/*
- extension LoginViewController: LoginView {
-     func showEmailError(message: String?) {
-         
-     }
-     
-     func showPasswordError(message: String?) {
-         
-     }
-     
-     func setLoginButtonEnabled(_ isEnabled: Bool) {
-         loginButton.isEnabled = isEnabled
-     }
-     
-     func manageLoader(_ isLoading: Bool) {
-         isLoading ? showLoader() : hideLoader()
-     }
- }
- */
- 
 extension LoginViewController: LoginView {
     func showEmailError(message: String?) {
-        
+        emailErrorLabel?.text = message
+        emailErrorLabel?.isHidden = message == nil
     }
     
     func showPasswordError(message: String?) {
-        
+        passwordErrorLabel?.text = message
+        passwordErrorLabel?.isHidden = message == nil
     }
     
     func setLoginButtonEnabled(_ isEnabled: Bool) {
-        loginButton.isEnabled = isEnabled
+        loginButton?.isEnabled = isEnabled
     }
     
-    func manageLoader(_ isLoading: Bool) {
-            isLoading ? showLoader() : hideLoader()
+    func showLoading() {
+        showLoader()
     }
     
+    func hideLoading() {
+        hideLoader()
+    }
+    
+    func showErrorAlert(message: String) {
+        let alert = UIAlertController(title: "Error de Inicio de Sesión", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Aceptar", style: .default))
+        present(alert, animated: true)
+    }
 }
 
 extension LoginViewController: UITextFieldDelegate {
     func textFieldDidEndEditing(_ textField: UITextField) {
         if textField == emailTextField {
             presenter.emailDidEndEditing(textField.text ?? "")
-        } else {
+        } else if textField == passwordTextField {
             presenter.passwordDidEndEditing(textField.text ?? "")
         }
     }
 }
-
-
-// SE NECESITAN ARREGLAR ERRORES en @IBAction func requestLogin(_ sender: UIButton)

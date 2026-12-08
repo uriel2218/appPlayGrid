@@ -1,16 +1,8 @@
-//
-//  Coordinator.swift
-//  PlayGrid
-//
-//  Created by Macbook Air 5 on 08/10/26.
-//
-
 import UIKit
 
-final class AppCoordinator { //ejecuta las vistas
+final class AppCoordinator {
     private let navigationController: UINavigationController
     private let factory: ViewControllerFactory
-    
     
     init(navigationController: UINavigationController, factory: ViewControllerFactory) {
         self.navigationController = navigationController
@@ -26,12 +18,10 @@ final class AppCoordinator { //ejecuta las vistas
     
     private func showLogin() {
         let viewController = factory.makeLoginViewController { [weak self] in
-            // Handle success login navigation
-            print("Login success")
+            print("Login success - usuario autenticado correctamente")
         }
         navigationController.pushViewController(viewController, animated: true)
     }
-        
 }
 
 protocol ViewControllerFactory {
@@ -40,6 +30,12 @@ protocol ViewControllerFactory {
 }
 
 final class AppDIContainer: ViewControllerFactory {
+    private let authRepository: FirebaseAuthRepositoryProtocol
+    
+    init(authRepository: FirebaseAuthRepositoryProtocol = FirebaseAuthRepository()) {
+        self.authRepository = authRepository
+    }
+    
     func makeWelcomeViewController(onShowLogin: @escaping () -> Void) -> UIViewController {
         let presenter = WelcomePresenterImplementation(onShowLogin: onShowLogin)
         return WelcomeViewController(presenter: presenter)
@@ -47,10 +43,7 @@ final class AppDIContainer: ViewControllerFactory {
     
     func makeLoginViewController(onLoginSuccess: @escaping () -> Void) -> UIViewController {
         let validator = LoginValidator()
-        let presenter = LoginPresenter(onLoginSuccess: onLoginSuccess, validator: validator)
-            
+        let presenter = LoginPresenter(authRepository: authRepository, validator: validator, onLoginSuccess: onLoginSuccess)
         return LoginViewController(presenter: presenter)
     }
 }
-
-//SE DEDEN ARREGLAR ERRORES  EN func makeLoginViewController
