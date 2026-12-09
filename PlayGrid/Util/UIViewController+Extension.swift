@@ -1,37 +1,115 @@
 import UIKit
 
-private var loaderViewControllerKey: UInt8 = 0
+private let loaderTag = 987_654
 
 extension UIViewController {
-    private var currentLoader: LoaderViewController? {
-        get {
-            return objc_getAssociatedObject(self, &loaderViewControllerKey) as? LoaderViewController
-        }
-        set {
-            objc_setAssociatedObject(self, &loaderViewControllerKey, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-        }
-    }
     
+    #if DEBUG
+    var hasStuckLoader: Bool {
+        return findLoaderView() != nil
+    }
+    #endif
+
+    private func findLoaderView() -> UIView? {
+        if let v = view.viewWithTag(loaderTag) {
+            return v
+        }
+        if let navView = navigationController?.view.viewWithTag(loaderTag) {
+            return navView
+        }
+        if let tabView = tabBarController?.view.viewWithTag(loaderTag) {
+            return tabView
+        }
+        return nil
+    }
+
+    private func targetContainerView() -> UIView {
+        return tabBarController?.view ?? navigationController?.view ?? view
+    }
+
     func showLoader() {
-        guard currentLoader == nil else { return }
+        guard findLoaderView() == nil else { return }
+        
+        let container = targetContainerView()
         let loaderVC = LoaderViewController()
-        loaderVC.modalPresentationStyle = .overFullScreen
-        loaderVC.modalTransitionStyle = .crossDissolve
         
         addChild(loaderVC)
-        loaderVC.view.frame = view.bounds
+        loaderVC.view.frame = container.bounds
         loaderVC.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        view.addSubview(loaderVC.view)
+        loaderVC.view.tag = loaderTag
+        loaderVC.view.alpha = 0
+        
+        container.addSubview(loaderVC.view)
         loaderVC.didMove(toParent: self)
         
-        currentLoader = loaderVC
+        UIView.animate(withDuration: 0.2) {
+            loaderVC.view.alpha = 1
+        }
     }
     
     func hideLoader() {
-        guard let loaderVC = currentLoader else { return }
-        loaderVC.willMove(toParent: nil)
-        loaderVC.view.removeFromSuperview()
-        loaderVC.removeFromParent()
-        currentLoader = nil
+        let container = targetContainerView()
+        var loaderViews: [UIView] = []
+        if let v = container.viewWithTag(loaderTag) { loaderViews.append(v) }
+        if let v = view.viewWithTag(loaderTag), !loaderViews.contains(v) { loaderViews.append(v) }
+        if let v = navigationController?.view.viewWithTag(loaderTag), !loaderViews.contains(v) { loaderViews.append(v) }
+        if let v = tabBarController?.view.viewWithTag(loaderTag), !loaderViews.contains(v) { loaderViews.append(v) }
+        
+        guard !loaderViews.isEmpty else { return }
+        
+        UIView.animate(withDuration: 0.2, animations: {
+            loaderViews.forEach { $0.alpha = 0 }
+        }, completion: { _ in
+            loaderViews.forEach { v in
+                v.removeFromSuperview()
+            }
+            self.children.filter { $0 is LoaderViewController }.forEach { child in
+                child.willMove(toParent: nil)
+                child.removeFromParent()
+            }
+        })
+    }
+    
+    func showErrorAlert(title: String = "Error",
+                        message: String,
+                        buttonTitle: String = "Aceptar",
+                        onDismiss: (() -> Void)? = nil) {
+        guard Thread.isMainThread else {
+            DispatchQueue.main.async { [weak self] in
+                self?.showErrorAlert(title: title, message: message, buttonTitle: buttonTitle, onDismiss: onDismiss)
+            }
+            return
+        }
+        
+        let presenter = topMostViewController()
+        guard !(presenter is UIAlertController) else { return }
+        
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: buttonTitle, style: .default, handler: { _ in
+            onDismiss?()
+        }))
+        presenter.present(alert, animated: true)
+    }
+    
+    func showErrorAlert(_ error: Error,
+                        title: String = "Error",
+                        buttonTitle: String = "Aceptar",
+                        onDismiss: (() -> Void)? = nil) {
+        showErrorAlert(title: title, message: error.localizedDescription, buttonTitle: buttonTitle, onDismiss: onDismiss)
+    }
+    
+    func topMostViewController() -> UIViewController {
+        if let presented = presentedViewController {
+            return presented.topMostViewController()
+        }
+        if let navigation = self as? UINavigationController,
+           let visible = navigation.visibleViewController {
+            return visible.topMostViewController()
+        }
+        if let tabBar = self as? UITabBarController,
+           let selected = tabBar.selectedViewController {
+            return selected.topMostViewController()
+        }
+        return self
     }
 }

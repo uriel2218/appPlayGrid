@@ -4,9 +4,9 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var emailTextField: UITextField!
     @IBOutlet weak var passwordTextField: UITextField!
     @IBOutlet weak var loginButton: UIButton!
-    @IBOutlet weak var passwordErrorLabel: UILabel!
-    @IBOutlet weak var emailErrorLabel: UILabel!
-    
+    @IBOutlet weak var passwordErrorLabel: UILabel?
+    @IBOutlet weak var emailErrorLabel: UILabel?
+
     private let presenter: LoginPresenter
     
     init(presenter: LoginPresenter) {
@@ -21,6 +21,7 @@ class LoginViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        presenter.view = self
         setupView()
     }
     
@@ -32,30 +33,36 @@ class LoginViewController: UIViewController {
         passwordTextField?.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
         
         loginButton?.isEnabled = false
-        loginButton?.addTarget(self, action: #selector(requestLogin(_:)), for: .touchUpInside)
     }
     
     @objc private func textDidChange() {
         presenter.fieldsDidChange(email: emailTextField?.text ?? "",
                                   password: passwordTextField?.text ?? "")
     }
-    
+
     @IBAction func requestLogin(_ sender: UIButton) {
         view.endEditing(true)
-        presenter.login(email: emailTextField?.text ?? "",
-                        password: passwordTextField?.text ?? "")
+        presenter.login(email: emailTextField?.text ?? "", password: passwordTextField?.text ?? "")
+    }
+    
+    @IBAction func forgotPasswordTapped(_ sender: UIButton) {
+        presenter.forgotPasswordTapped()
+    }
+    
+    @IBAction func signUpTapped(_ sender: UIButton) {
+        presenter.signUpTapped()
     }
 }
 
 extension LoginViewController: LoginView {
     func showEmailError(message: String?) {
         emailErrorLabel?.text = message
-        emailErrorLabel?.isHidden = message == nil
+        emailErrorLabel?.isHidden = (message == nil || message?.isEmpty == true)
     }
     
     func showPasswordError(message: String?) {
         passwordErrorLabel?.text = message
-        passwordErrorLabel?.isHidden = message == nil
+        passwordErrorLabel?.isHidden = (message == nil || message?.isEmpty == true)
     }
     
     func setLoginButtonEnabled(_ isEnabled: Bool) {
@@ -68,6 +75,10 @@ extension LoginViewController: LoginView {
     
     func hideLoading() {
         hideLoader()
+    }
+    
+    func manageLoader(_ isLoading: Bool) {
+        isLoading ? showLoader() : hideLoader()
     }
     
     func showErrorAlert(message: String) {
