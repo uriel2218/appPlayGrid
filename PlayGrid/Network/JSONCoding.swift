@@ -1,33 +1,43 @@
+//
+//  JSONCoding.swift
+//  PlayGrid
+//
+
 import Foundation
 
-extension JSONEncoder{
-    static var PlayGrid: JSONEncoder{
+extension JSONEncoder {
+    static let playGrid: JSONEncoder = {
         let encoder = JSONEncoder()
-        encoder.keyEncodingStrategy = .useDefaultKeys
+        encoder.keyEncodingStrategy = .convertToSnakeCase
         return encoder
-    }
+    }()
+    
+    static var PlayGrid: JSONEncoder { .playGrid }
 }
 
-extension JSONDecoder{
-    static var PlayGrid: JSONDecoder{
+extension JSONDecoder {
+    static let playGrid: JSONDecoder = {
         let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .useDefaultKeys
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
         return decoder
-    }
+    }()
+    
+    static var PlayGrid: JSONDecoder { .playGrid }
 }
 
-struct EmptyResponse: Decodable{
+struct EmptyResponse: Decodable, Equatable {
     init() {}
-    init(from decoder: any Decoder) throws{}
+    init(from decoder: Decoder) throws {}
 }
 
 struct AnyEncodable: Encodable {
-    private let encodeTo: (Encoder) throws -> Void
+    private let _encode: (Encoder) throws -> Void
     
-    init(_ wrapped: any Encodable){
-        self.encodeTo = wrapped.encode
+    init<T: Encodable>(_ value: T) {
+        _encode = value.encode
     }
-    func encode(to encoder: any Encoder) throws {
-        try encodeTo(encoder)
+    
+    func encode(to encoder: Encoder) throws {
+        try _encode(encoder)
     }
 }

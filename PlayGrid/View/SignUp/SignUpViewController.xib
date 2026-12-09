@@ -11,6 +11,11 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SignUpViewController" customModule="PlayGrid" customModuleProvider="target">
             <connections>
+                <outlet property="emailErrorLabel" destination="ERR-signup-email" id="OBL-signup-email-err"/>
+                <outlet property="emailTextField" destination="rWK-o0-7GO" id="OBL-signup-email-tf"/>
+                <outlet property="passwordErrorLabel" destination="ERR-signup-pass" id="OBL-signup-pass-err"/>
+                <outlet property="passwordTextField" destination="1Da-Fv-eGz" id="OBL-signup-pass-tf"/>
+                <outlet property="signUpButton" destination="lAt-lW-uIh" id="OBL-signup-btn"/>
                 <outlet property="view" destination="iN0-l3-epB" id="EBH-OU-ufK"/>
             </connections>
         </placeholder>
@@ -33,107 +38,118 @@
                     </subviews>
                 </stackView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9Vw-7F-1a6">
-                    <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                    <rect key="frame" x="0.0" y="59" width="393" height="759"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Regista tu cuenta" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vnc-QZ-Vye">
-                            <rect key="frame" x="120.33333333333333" y="64" width="152.33333333333337" height="21"/>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Registra tu cuenta" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vnc-QZ-Vye">
+                            <rect key="frame" x="16" y="32" width="361" height="24"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="21" id="4pj-Zk-uxq"/>
+                                <constraint firstAttribute="height" constant="24" id="4pj-Zk-uxq"/>
                             </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <nil key="textColor"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                            <color key="textColor" name="secondaryBackground"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Por favor, llena los siguientes campos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qg3-ld-VmJ">
-                            <rect key="frame" x="54.333333333333343" y="117" width="284.66666666666663" height="21"/>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Por favor, ingresa tu correo y contraseña" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qg3-ld-VmJ">
+                            <rect key="frame" x="16" y="64" width="361" height="21"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="21" id="fLO-WD-BXG"/>
                             </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <nil key="textColor"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <color key="textColor" name="secondaryBackground"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m2X-2T-fKP">
-                            <rect key="frame" x="16" y="202" width="361" height="432"/>
+                            <rect key="frame" x="16" y="117" width="361" height="420"/>
                             <subviews>
-                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Nombre de usuario" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="oul-tg-rpa">
-                                    <rect key="frame" x="16" y="48" width="329" height="34"/>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Correo electrónico" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="rWK-o0-7GO">
+                                    <rect key="frame" x="16" y="32" width="329" height="40"/>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="34" id="6tC-28-B8X"/>
+                                        <constraint firstAttribute="height" constant="40" id="pRf-mh-Nlj"/>
                                     </constraints>
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                    <textInputTraits key="textInputTraits"/>
+                                    <textInputTraits key="textInputTraits" keyboardType="emailAddress" returnKeyType="next"/>
                                 </textField>
-                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Correo" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="rWK-o0-7GO">
-                                    <rect key="frame" x="16" y="114" width="329" height="34"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="34" id="pRf-mh-Nlj"/>
-                                    </constraints>
-                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                    <textInputTraits key="textInputTraits"/>
-                                </textField>
-                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Contraseña" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="1Da-Fv-eGz">
-                                    <rect key="frame" x="16" y="180" width="329" height="34"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="34" id="FFO-3v-Gug"/>
-                                    </constraints>
-                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                    <textInputTraits key="textInputTraits"/>
-                                </textField>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lAt-lW-uIh">
-                                    <rect key="frame" x="16" y="230" width="329" height="35"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="35" id="dww-jr-Fx3"/>
-                                    </constraints>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="filled" title="Registrarse">
-                                        <color key="baseBackgroundColor" name="secondaryBackground"/>
-                                    </buttonConfiguration>
-                                </button>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¿Ya tienes una cuenta?. Inicia sesión" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4ln-0x-k1b">
-                                    <rect key="frame" x="16" y="393" width="329" height="21"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="21" id="eDO-3s-OmV"/>
-                                    </constraints>
-                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                    <color key="textColor" name="secondaryBackground"/>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error de correo" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ERR-signup-email">
+                                    <rect key="frame" x="16" y="74" width="329" height="14.333333333333329"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                    <color key="textColor" systemColor="systemRedColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Contraseña" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="1Da-Fv-eGz">
+                                    <rect key="frame" x="16" y="104.33333333333334" width="329" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="FFO-3v-Gug"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits" secureTextEntry="YES" returnKeyType="done"/>
+                                </textField>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error de contraseña" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ERR-signup-pass">
+                                    <rect key="frame" x="16" y="146.33333333333334" width="329" height="14.333333333333343"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                    <color key="textColor" systemColor="systemRedColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lAt-lW-uIh">
+                                    <rect key="frame" x="16" y="192.66666666666669" width="329" height="44"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="44" id="dww-jr-Fx3"/>
+                                    </constraints>
+                                    <color key="tintColor" name="primary"/>
+                                    <state key="normal" title="Registrarse"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Registrarse">
+                                        <color key="baseForegroundColor" name="secondaryBackground"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="signUpTapped:" destination="-1" eventType="touchUpInside" id="ACT-signup-tapped"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fbr-l6-gmM">
+                                    <rect key="frame" x="16" y="256.66666666666669" width="329" height="34.333333333333314"/>
+                                    <color key="tintColor" name="primary"/>
+                                    <state key="normal" title="¿Ya tienes una cuenta? Inicia sesión"/>
+                                    <buttonConfiguration key="configuration" style="plain" title="¿Ya tienes una cuenta? Inicia sesión">
+                                        <color key="baseForegroundColor" name="primary"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="requestLogin:" destination="-1" eventType="touchUpInside" id="ACT-request-login"/>
+                                    </connections>
+                                </button>
                             </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
-                                <constraint firstAttribute="trailing" secondItem="lAt-lW-uIh" secondAttribute="trailing" constant="16" id="3Tp-65-Xqe"/>
-                                <constraint firstAttribute="trailing" secondItem="1Da-Fv-eGz" secondAttribute="trailing" constant="16" id="3kw-EI-qch"/>
-                                <constraint firstItem="1Da-Fv-eGz" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="5Qw-Vw-B65"/>
-                                <constraint firstItem="rWK-o0-7GO" firstAttribute="top" secondItem="oul-tg-rpa" secondAttribute="bottom" constant="32" id="9Rn-AE-7Gn"/>
-                                <constraint firstItem="rWK-o0-7GO" firstAttribute="centerX" secondItem="m2X-2T-fKP" secondAttribute="centerX" id="Bb8-vE-TPb"/>
-                                <constraint firstAttribute="trailing" secondItem="oul-tg-rpa" secondAttribute="trailing" constant="16" id="CZr-0T-c7b"/>
-                                <constraint firstItem="lAt-lW-uIh" firstAttribute="centerX" secondItem="m2X-2T-fKP" secondAttribute="centerX" id="Dry-66-3s0"/>
-                                <constraint firstItem="1Da-Fv-eGz" firstAttribute="centerX" secondItem="m2X-2T-fKP" secondAttribute="centerX" id="Ogl-Um-JeS"/>
-                                <constraint firstItem="4ln-0x-k1b" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="RnQ-c6-VpU"/>
-                                <constraint firstItem="1Da-Fv-eGz" firstAttribute="top" secondItem="rWK-o0-7GO" secondAttribute="bottom" constant="32" id="Svj-5L-c3H"/>
-                                <constraint firstItem="oul-tg-rpa" firstAttribute="centerX" secondItem="m2X-2T-fKP" secondAttribute="centerX" id="ZIk-hI-YcR"/>
-                                <constraint firstAttribute="trailing" secondItem="rWK-o0-7GO" secondAttribute="trailing" constant="16" id="aKg-Cf-Oxs"/>
-                                <constraint firstItem="4ln-0x-k1b" firstAttribute="top" secondItem="lAt-lW-uIh" secondAttribute="bottom" constant="128" id="dAG-lw-vER"/>
-                                <constraint firstAttribute="trailing" secondItem="4ln-0x-k1b" secondAttribute="trailing" constant="16" id="gjE-np-kST"/>
-                                <constraint firstItem="lAt-lW-uIh" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="jfd-zQ-6la"/>
+                                <constraint firstItem="rWK-o0-7GO" firstAttribute="top" secondItem="m2X-2T-fKP" secondAttribute="top" constant="32" id="9Rn-AE-7Gn"/>
                                 <constraint firstItem="rWK-o0-7GO" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="lPc-Zy-48n"/>
-                                <constraint firstItem="lAt-lW-uIh" firstAttribute="top" secondItem="1Da-Fv-eGz" secondAttribute="bottom" constant="16" id="nNa-ks-WYW"/>
-                                <constraint firstItem="oul-tg-rpa" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="ozH-Sf-Qcf"/>
-                                <constraint firstItem="oul-tg-rpa" firstAttribute="top" secondItem="m2X-2T-fKP" secondAttribute="top" constant="48" id="usw-q5-An8"/>
+                                <constraint firstAttribute="trailing" secondItem="rWK-o0-7GO" secondAttribute="trailing" constant="16" id="aKg-Cf-Oxs"/>
+                                <constraint firstItem="ERR-signup-email" firstAttribute="top" secondItem="rWK-o0-7GO" secondAttribute="bottom" constant="2" id="11-sig-email-top"/>
+                                <constraint firstItem="ERR-signup-email" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="22-sig-email-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="ERR-signup-email" secondAttribute="trailing" constant="16" id="33-sig-email-trail"/>
+                                <constraint firstItem="1Da-Fv-eGz" firstAttribute="top" secondItem="ERR-signup-email" secondAttribute="bottom" constant="16" id="Svj-5L-c3H"/>
+                                <constraint firstItem="1Da-Fv-eGz" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="5Qw-Vw-B65"/>
+                                <constraint firstAttribute="trailing" secondItem="1Da-Fv-eGz" secondAttribute="trailing" constant="16" id="3kw-EI-qch"/>
+                                <constraint firstItem="ERR-signup-pass" firstAttribute="top" secondItem="1Da-Fv-eGz" secondAttribute="bottom" constant="2" id="44-sig-pass-top"/>
+                                <constraint firstItem="ERR-signup-pass" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="55-sig-pass-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="ERR-signup-pass" secondAttribute="trailing" constant="16" id="66-sig-pass-trail"/>
+                                <constraint firstItem="lAt-lW-uIh" firstAttribute="top" secondItem="ERR-signup-pass" secondAttribute="bottom" constant="32" id="nNa-ks-WYW"/>
+                                <constraint firstItem="lAt-lW-uIh" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="lAt-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="lAt-lW-uIh" secondAttribute="trailing" constant="16" id="lAt-trail"/>
+                                <constraint firstItem="fbr-l6-gmM" firstAttribute="top" secondItem="lAt-lW-uIh" secondAttribute="bottom" constant="20" id="Fn7-th-tBd"/>
+                                <constraint firstItem="fbr-l6-gmM" firstAttribute="leading" secondItem="m2X-2T-fKP" secondAttribute="leading" constant="16" id="fbr-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="fbr-l6-gmM" secondAttribute="trailing" constant="16" id="fbr-trail"/>
+                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="fbr-l6-gmM" secondAttribute="bottom" constant="16" id="fbr-bottom"/>
                             </constraints>
                         </view>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstAttribute="bottom" secondItem="m2X-2T-fKP" secondAttribute="bottom" constant="32" id="0DE-Qe-0zw"/>
-                        <constraint firstAttribute="trailing" secondItem="m2X-2T-fKP" secondAttribute="trailing" constant="16" id="7TN-ad-kEU"/>
-                        <constraint firstItem="Vnc-QZ-Vye" firstAttribute="centerX" secondItem="9Vw-7F-1a6" secondAttribute="centerX" id="9Bw-cf-rkW"/>
-                        <constraint firstItem="qg3-ld-VmJ" firstAttribute="centerX" secondItem="9Vw-7F-1a6" secondAttribute="centerX" id="9fz-iz-51E"/>
-                        <constraint firstItem="Vnc-QZ-Vye" firstAttribute="top" secondItem="9Vw-7F-1a6" secondAttribute="top" constant="64" id="Bjx-oZ-o0C"/>
+                        <constraint firstItem="Vnc-QZ-Vye" firstAttribute="top" secondItem="9Vw-7F-1a6" secondAttribute="top" constant="32" id="Bjx-oZ-o0C"/>
+                        <constraint firstItem="Vnc-QZ-Vye" firstAttribute="leading" secondItem="9Vw-7F-1a6" secondAttribute="leading" constant="16" id="Vnc-lead"/>
+                        <constraint firstAttribute="trailing" secondItem="Vnc-QZ-Vye" secondAttribute="trailing" constant="16" id="Vnc-trail"/>
+                        <constraint firstItem="qg3-ld-VmJ" firstAttribute="top" secondItem="Vnc-QZ-Vye" secondAttribute="bottom" constant="8" id="aVW-JZ-XcS"/>
+                        <constraint firstItem="qg3-ld-VmJ" firstAttribute="leading" secondItem="9Vw-7F-1a6" secondAttribute="leading" constant="16" id="qg3-lead"/>
+                        <constraint firstAttribute="trailing" secondItem="qg3-ld-VmJ" secondAttribute="trailing" constant="16" id="qg3-trail"/>
+                        <constraint firstItem="m2X-2T-fKP" firstAttribute="top" secondItem="qg3-ld-VmJ" secondAttribute="bottom" constant="32" id="uar-dB-mkX"/>
                         <constraint firstItem="m2X-2T-fKP" firstAttribute="leading" secondItem="9Vw-7F-1a6" secondAttribute="leading" constant="16" id="JJX-nj-ZuK"/>
-                        <constraint firstItem="qg3-ld-VmJ" firstAttribute="top" secondItem="Vnc-QZ-Vye" secondAttribute="bottom" constant="32" id="aVW-JZ-XcS"/>
-                        <constraint firstItem="m2X-2T-fKP" firstAttribute="top" secondItem="qg3-ld-VmJ" secondAttribute="bottom" constant="64" id="uar-dB-mkX"/>
+                        <constraint firstAttribute="trailing" secondItem="m2X-2T-fKP" secondAttribute="trailing" constant="16" id="7TN-ad-kEU"/>
                     </constraints>
                 </view>
             </subviews>
@@ -154,13 +170,16 @@
     </objects>
     <resources>
         <namedColor name="primary">
-            <color red="0.0" green="0.7686274509803922" blue="0.80000000000000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.20000000298023224" green="0.20000000298023224" blue="0.20000000298023224" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="secondaryBackground">
-            <color red="0.0039215686274509803" green="0.24705882352941178" blue="0.48627450980392156" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.95000000000000007" green="0.95000000000000007" blue="0.95000000000000007" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

@@ -1,22 +1,41 @@
+//
+//  UserRepository.swift
+//  PlayGrid
+//
+
 import Foundation
 
 protocol UserRepositoryProtocol {
-    func fetchUserProfile(userId: String) async throws -> [String: Any]?
-    func updateUserProfile(userId: String, data: [String: Any]) async throws -> Bool
+    func save(_ profile: UserProfile) async throws
+    func fetch(userId: String) async throws -> UserProfile
 }
 
 final class UserRepository: UserRepositoryProtocol {
-    static let shared = UserRepository()
-    
-    private init() {}
-    
-    func fetchUserProfile(userId: String) async throws -> [String: Any]? {
-        // Implementación de consulta de perfil en Firestore
-        return nil
+    private let apiClient: APIClientProtocol
+
+    init(apiClient: APIClientProtocol = APIClient()) {
+        self.apiClient = apiClient
     }
-    
-    func updateUserProfile(userId: String, data: [String: Any]) async throws -> Bool {
-        // Implementación de actualización de perfil en Firestore
-        return true
+
+    func save(_ profile: UserProfile) async throws {
+        do {
+            let _: UserProfile = try await apiClient.request(UserEndpoints.updateMyProfile(profile))
+        } catch let error as APIError {
+            throw UserRepositoryError.saveFailed(error.localizedDescription)
+        } catch {
+            throw UserRepositoryError.saveFailed(error.localizedDescription)
+        }
+    }
+
+    func fetch(userId: String) async throws -> UserProfile {
+        do {
+            return try await apiClient.request(UserEndpoints.getMyProfile)
+        } catch APIError.notFound {
+            throw UserRepositoryError.userNotFound
+        } catch let error as APIError {
+            throw UserRepositoryError.fetchFailed(error.localizedDescription)
+        } catch {
+            throw UserRepositoryError.fetchFailed(error.localizedDescription)
+        }
     }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_3" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
@@ -11,98 +11,158 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PersonalInfoViewController" customModule="PlayGrid" customModuleProvider="target">
             <connections>
-                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="birthDateTextField" destination="DATE-tf" id="OBL-birth-tf"/>
+                <outlet property="genreSegmentedControl" destination="GENRE-seg" id="OBL-genre-seg"/>
+                <outlet property="lastNameTextField" destination="LAST-tf" id="OBL-last-tf"/>
+                <outlet property="nameTextField" destination="NAME-tf" id="OBL-name-tf"/>
+                <outlet property="phoneTextField" destination="PHONE-tf" id="OBL-phone-tf"/>
+                <outlet property="profileImageView" destination="PROFILE-img" id="OBL-profile-img"/>
+                <outlet property="saveButton" destination="SAVE-btn" id="OBL-save-btn"/>
+                <outlet property="scrollView" destination="SCROLL-vw" id="OBL-scroll-vw"/>
+                <outlet property="userNameTextField" destination="USER-tf" id="OBL-user-tf"/>
+                <outlet property="view" destination="iN0-l3-epB" id="EBH-OU-ufK"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
-            <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kem-m4-vFQ">
-                    <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SCROLL-vw">
+                    <rect key="frame" x="0.0" y="59" width="393" height="759"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Registrar Información Personal" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tcp-Vu-GXF">
-                            <rect key="frame" x="32" y="32" width="329" height="21"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <nil key="textColor"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombre(s)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="OSL-2x-eJr">
-                            <rect key="frame" x="32" y="85" width="329" height="34"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                            <textInputTraits key="textInputTraits"/>
-                        </textField>
-                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Apellido(s)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="r2c-B2-khq">
-                            <rect key="frame" x="32" y="151" width="329" height="34"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                            <textInputTraits key="textInputTraits"/>
-                        </textField>
-                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="País" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="UcW-bL-oRC">
-                            <rect key="frame" x="32" y="217" width="329" height="34"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                            <textInputTraits key="textInputTraits"/>
-                        </textField>
-                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Teléfono" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="0oM-iR-pQ6">
-                            <rect key="frame" x="32" y="283" width="329" height="34"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                            <textInputTraits key="textInputTraits"/>
-                        </textField>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¿Ya tienes una cuenta?  Inicia sesión" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KPa-xB-62P">
-                            <rect key="frame" x="32" y="491" width="329" height="21"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <color key="textColor" name="secondaryBackground"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Gj5-hM-ann">
-                            <rect key="frame" x="32" y="572" width="329" height="35"/>
-                            <state key="normal" title="Button"/>
-                            <buttonConfiguration key="configuration" style="filled" title="Registrar información personal">
-                                <color key="baseBackgroundColor" name="secondaryBackground"/>
-                            </buttonConfiguration>
-                        </button>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CONTENT-vw">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="720"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="PROFILE-img">
+                                    <rect key="frame" x="146.66666666666666" y="24" width="100" height="100"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="100" id="H-img"/>
+                                        <constraint firstAttribute="width" constant="100" id="W-img"/>
+                                    </constraints>
+                                </imageView>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombre" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="NAME-tf">
+                                    <rect key="frame" x="24" y="148" width="345" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="H-name"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits" returnKeyType="next"/>
+                                </textField>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Apellido" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="LAST-tf">
+                                    <rect key="frame" x="24" y="204" width="345" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="H-last"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits" returnKeyType="next"/>
+                                </textField>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombre de usuario" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="USER-tf">
+                                    <rect key="frame" x="24" y="260" width="345" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="H-user"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits" returnKeyType="next"/>
+                                </textField>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Teléfono" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="PHONE-tf">
+                                    <rect key="frame" x="24" y="316" width="345" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="H-phone"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
+                                </textField>
+                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Fecha de nacimiento (dd/MM/yyyy)" textAlignment="natural" minimumFontSize="17" customClass="DatePickerTextField" customModule="PlayGrid" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="DATE-tf">
+                                    <rect key="frame" x="24" y="372" width="345" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="H-date"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits"/>
+                                </textField>
+                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="GENRE-seg">
+                                    <rect key="frame" x="24" y="428" width="345" height="36"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="35" id="H-genre"/>
+                                    </constraints>
+                                    <segments>
+                                        <segment title="Masculino"/>
+                                        <segment title="Femenino"/>
+                                    </segments>
+                                </segmentedControl>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SAVE-btn">
+                                    <rect key="frame" x="24" y="495" width="345" height="44"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="44" id="H-save"/>
+                                    </constraints>
+                                    <color key="tintColor" name="primary"/>
+                                    <state key="normal" title="Guardar"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Guardar">
+                                        <color key="baseForegroundColor" name="secondaryBackground"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="saveTapped:" destination="-1" eventType="touchUpInside" id="ACT-save-tapped"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstItem="PROFILE-img" firstAttribute="top" secondItem="CONTENT-vw" secondAttribute="top" constant="24" id="C-img-top"/>
+                                <constraint firstItem="PROFILE-img" firstAttribute="centerX" secondItem="CONTENT-vw" secondAttribute="centerX" id="C-img-centerX"/>
+                                <constraint firstItem="NAME-tf" firstAttribute="top" secondItem="PROFILE-img" secondAttribute="bottom" constant="24" id="C-name-top"/>
+                                <constraint firstItem="NAME-tf" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-name-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="NAME-tf" secondAttribute="trailing" constant="24" id="C-name-trail"/>
+                                <constraint firstItem="LAST-tf" firstAttribute="top" secondItem="NAME-tf" secondAttribute="bottom" constant="16" id="C-last-top"/>
+                                <constraint firstItem="LAST-tf" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-last-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="LAST-tf" secondAttribute="trailing" constant="24" id="C-last-trail"/>
+                                <constraint firstItem="USER-tf" firstAttribute="top" secondItem="LAST-tf" secondAttribute="bottom" constant="16" id="C-user-top"/>
+                                <constraint firstItem="USER-tf" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-user-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="USER-tf" secondAttribute="trailing" constant="24" id="C-user-trail"/>
+                                <constraint firstItem="PHONE-tf" firstAttribute="top" secondItem="USER-tf" secondAttribute="bottom" constant="16" id="C-phone-top"/>
+                                <constraint firstItem="PHONE-tf" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-phone-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="PHONE-tf" secondAttribute="trailing" constant="24" id="C-phone-trail"/>
+                                <constraint firstItem="DATE-tf" firstAttribute="top" secondItem="PHONE-tf" secondAttribute="bottom" constant="16" id="C-date-top"/>
+                                <constraint firstItem="DATE-tf" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-date-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="DATE-tf" secondAttribute="trailing" constant="24" id="C-date-trail"/>
+                                <constraint firstItem="GENRE-seg" firstAttribute="top" secondItem="DATE-tf" secondAttribute="bottom" constant="16" id="C-genre-top"/>
+                                <constraint firstItem="GENRE-seg" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-genre-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="GENRE-seg" secondAttribute="trailing" constant="24" id="C-genre-trail"/>
+                                <constraint firstItem="SAVE-btn" firstAttribute="top" secondItem="GENRE-seg" secondAttribute="bottom" constant="32" id="C-save-top"/>
+                                <constraint firstItem="SAVE-btn" firstAttribute="leading" secondItem="CONTENT-vw" secondAttribute="leading" constant="24" id="C-save-lead"/>
+                                <constraint firstAttribute="trailing" secondItem="SAVE-btn" secondAttribute="trailing" constant="24" id="C-save-trail"/>
+                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="SAVE-btn" secondAttribute="bottom" constant="32" id="C-content-bottom"/>
+                            </constraints>
+                        </view>
                     </subviews>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="trailing" secondItem="tcp-Vu-GXF" secondAttribute="trailing" constant="32" id="7hO-ur-X2q"/>
-                        <constraint firstAttribute="trailing" secondItem="KPa-xB-62P" secondAttribute="trailing" constant="32" id="EG3-Oo-VNG"/>
-                        <constraint firstAttribute="trailing" secondItem="0oM-iR-pQ6" secondAttribute="trailing" constant="32" id="ErN-TI-3AF"/>
-                        <constraint firstItem="0oM-iR-pQ6" firstAttribute="top" secondItem="UcW-bL-oRC" secondAttribute="bottom" constant="32" id="HOz-5d-i3b"/>
-                        <constraint firstItem="tcp-Vu-GXF" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="LJt-5O-Hp6"/>
-                        <constraint firstItem="r2c-B2-khq" firstAttribute="top" secondItem="OSL-2x-eJr" secondAttribute="bottom" constant="32" id="Rcr-5C-x9U"/>
-                        <constraint firstItem="tcp-Vu-GXF" firstAttribute="top" secondItem="Kem-m4-vFQ" secondAttribute="top" constant="32" id="UzB-be-z2q"/>
-                        <constraint firstItem="KPa-xB-62P" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="VM4-UB-j8e"/>
-                        <constraint firstItem="Gj5-hM-ann" firstAttribute="top" secondItem="KPa-xB-62P" secondAttribute="bottom" constant="60" id="XJu-eR-aO7"/>
-                        <constraint firstAttribute="trailing" secondItem="Gj5-hM-ann" secondAttribute="trailing" constant="32" id="Xyx-nO-XsZ"/>
-                        <constraint firstItem="UcW-bL-oRC" firstAttribute="top" secondItem="r2c-B2-khq" secondAttribute="bottom" constant="32" id="ZWZ-3A-zxW"/>
-                        <constraint firstItem="OSL-2x-eJr" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="cAL-WX-AQO"/>
-                        <constraint firstItem="UcW-bL-oRC" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="fHd-i9-S6N"/>
-                        <constraint firstItem="KPa-xB-62P" firstAttribute="top" secondItem="0oM-iR-pQ6" secondAttribute="bottom" constant="174" id="gMK-Y3-YCd"/>
-                        <constraint firstItem="OSL-2x-eJr" firstAttribute="top" secondItem="tcp-Vu-GXF" secondAttribute="bottom" constant="32" id="hgP-6S-BWa"/>
-                        <constraint firstAttribute="trailing" secondItem="r2c-B2-khq" secondAttribute="trailing" constant="32" id="kL2-ST-YQy"/>
-                        <constraint firstItem="Gj5-hM-ann" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="kfz-h5-M1C"/>
-                        <constraint firstAttribute="trailing" secondItem="UcW-bL-oRC" secondAttribute="trailing" constant="32" id="leJ-KK-hST"/>
-                        <constraint firstAttribute="trailing" secondItem="OSL-2x-eJr" secondAttribute="trailing" constant="32" id="qEo-RX-vcP"/>
-                        <constraint firstItem="r2c-B2-khq" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="uab-B5-rMc"/>
-                        <constraint firstItem="0oM-iR-pQ6" firstAttribute="leading" secondItem="Kem-m4-vFQ" secondAttribute="leading" constant="32" id="wMM-S0-2Sf"/>
+                        <constraint firstItem="CONTENT-vw" firstAttribute="top" secondItem="SCROLL-vw" secondAttribute="top" id="S-top"/>
+                        <constraint firstItem="CONTENT-vw" firstAttribute="leading" secondItem="SCROLL-vw" secondAttribute="leading" id="S-lead"/>
+                        <constraint firstItem="CONTENT-vw" firstAttribute="trailing" secondItem="SCROLL-vw" secondAttribute="trailing" id="S-trail"/>
+                        <constraint firstItem="CONTENT-vw" firstAttribute="bottom" secondItem="SCROLL-vw" secondAttribute="bottom" id="S-bottom"/>
+                        <constraint firstItem="CONTENT-vw" firstAttribute="width" secondItem="SCROLL-vw" secondAttribute="width" id="S-width"/>
                     </constraints>
-                </view>
+                </scrollView>
             </subviews>
-            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="Kem-m4-vFQ" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="iLM-B0-toa"/>
-                <constraint firstItem="Kem-m4-vFQ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="qPA-Sr-4B7"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Kem-m4-vFQ" secondAttribute="bottom" id="teH-On-ZCK"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kem-m4-vFQ" secondAttribute="trailing" id="y85-QC-eIp"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="leading" secondItem="SCROLL-vw" secondAttribute="leading" id="V-lead"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="SCROLL-vw" secondAttribute="trailing" id="V-trail"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="top" secondItem="SCROLL-vw" secondAttribute="top" id="V-top"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="SCROLL-vw" secondAttribute="bottom" id="V-bottom"/>
             </constraints>
-            <point key="canvasLocation" x="138.1679389312977" y="153.52112676056339"/>
+            <point key="canvasLocation" x="139" y="154"/>
         </view>
     </objects>
     <resources>
-        <namedColor name="secondaryBackground">
-            <color red="0.0039215686274509803" green="0.24705882352941178" blue="0.48627450980392156" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        <namedColor name="primary">
+            <color red="0.20000000298023224" green="0.20000000298023224" blue="0.20000000298023224" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <namedColor name="secondaryBackground">
+            <color red="0.95000000000000007" green="0.95000000000000007" blue="0.95000000000000007" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <image name="logo" width="240" height="240"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

@@ -1,18 +1,20 @@
+//
+//  Endpoint.swift
+//  PlayGrid
+//
+
 import Foundation
-import Firebase
 
 protocol Endpoint {
-    associatedtype Response: Decodable
     var path: String { get }
     var method: HTTPMethod { get }
-    var queryItems: [URLQueryItem]? { get }
-    var body: (any Encodable)? { get }
-    var requiereAuth: Bool { get }
+    var headers: [String: String]? { get }
+    var body: Encodable? { get }
+    var requiresAuth: Bool { get }
 }
 
 extension Endpoint {
-    var queryItems: [URLQueryItem]? { nil }
-    var body: (any Encodable)? { nil }
-    var requiereAuth: Bool { true }
-    
+    var headers: [String: String]? { nil }
+    var body: Encodable? { nil }
+    var requiresAuth: Bool { true }
 }
