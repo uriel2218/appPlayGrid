@@ -7,20 +7,20 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
-        
+
         let window = UIWindow(windowScene: windowScene)
         let navigationController = UINavigationController()
-        
         let container = AppDIContainer()
-        let coordinator = AppCoordinator(navigationController: navigationController, factory: container)
-        
-        coordinator.start()
-        
-        window.rootViewController = navigationController
-        window.makeKeyAndVisible()
-        
+        let coordinator = AppCoordinator(
+            window: window,
+            navigationController: navigationController,
+            factory: container
+        )
+
         self.window = window
         self.coordinator = coordinator
+
+        coordinator.start()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {}

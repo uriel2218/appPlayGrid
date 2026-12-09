@@ -1,6 +1,6 @@
 {
   "name": "playgrid-cloud-functions",
-  "description": "Firebase Cloud Functions HTTP REST API con CRUD para Firestore (Productos, Artesanos, Transacciones, Ventas) y Swagger UI",
+  "description": "Firebase Cloud Functions HTTP REST API para el marketplace de videojuegos PlayGrid (Games, Users, Orders)",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -11,7 +11,7 @@
     "logs": "firebase functions:log"
   },
   "engines": {
-    "node": "18"
+    "node": "20"
   },
   "dependencies": {
     "cors": "^2.8.5",

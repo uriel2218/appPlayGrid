@@ -2,62 +2,46 @@ const express = require('express');
 const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 
-const responseHandler = require('./middleware/responseHandler');
 const errorHandler = require('./middleware/errorHandler');
 const swaggerDocument = require('./swaggerSpec');
 
-const productosRouter = require('./routes/productos');
-const artesanosRouter = require('./routes/artesanos');
-const transaccionesRouter = require('./routes/transacciones');
-const ventasRouter = require('./routes/ventas');
+const gamesRouter = require('./routes/games');
+const usersRouter = require('./routes/users');
+const ordersRouter = require('./routes/orders');
 
 const app = express();
 
-// Middleware base
 app.use(cors({ origin: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(responseHandler);
 
-// Endpoint raw Swagger JSON
 app.get('/swagger.json', (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   return res.send(swaggerDocument);
 });
 
-// Endpoint interactivo Swagger UI
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-// Estado/Healthcheck de la API
 app.get('/', (req, res) => {
-  return res.success(
-    {
-      servicio: 'PlayGrid Cloud Functions API',
-      version: '1.0.0',
-      documentacion: '/docs',
-      rutasDisponibles: [
-        '/productos',
-        '/artesanos',
-        '/transacciones',
-        '/ventas'
-      ]
-    },
-    'API REST de Firestore activa y funcionando correctamente'
-  );
+  return res.status(200).json({
+    service: 'PlayGrid Marketplace API',
+    version: '1.0.0',
+    docs: '/docs',
+    endpoints: ['/games', '/games/:id', '/games/seed', '/users/me', '/orders']
+  });
 });
 
-// Rutas principales CRUD por colección
-app.use('/productos', productosRouter);
-app.use('/artesanos', artesanosRouter);
-app.use('/transacciones', transaccionesRouter);
-app.use('/ventas', ventasRouter);
+app.use('/games', gamesRouter);
+app.use('/users', usersRouter);
+app.use('/orders', ordersRouter);
 
-// Manejador de rutas no encontradas (404)
 app.use((req, res) => {
-  return res.error(`La ruta '${req.originalUrl}' no existe en la API`, 404, 'ROUTE_NOT_FOUND');
+  return res.status(404).json({
+    code: 'not_found',
+    message: `La ruta '${req.originalUrl}' no existe en PlayGrid API.`
+  });
 });
 
-// Manejador global de errores
 app.use(errorHandler);
 
 module.exports = app;

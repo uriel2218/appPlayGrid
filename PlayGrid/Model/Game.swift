@@ -5,14 +5,14 @@
 
 import Foundation
 
-nonisolated enum Platform: String, CaseIterable, Hashable, Sendable {
+nonisolated enum Platform: String, CaseIterable, Hashable, Sendable, Codable {
     case playStation = "PS5"
     case xbox = "Xbox"
     case nintendoSwitch = "Switch"
     case pc = "PC"
 }
 
-nonisolated enum Genre: String, CaseIterable, Hashable, Sendable {
+nonisolated enum Genre: String, CaseIterable, Hashable, Sendable, Codable {
     case action = "Acción"
     case adventure = "Aventura"
     case sports = "Deportes"
@@ -33,7 +33,7 @@ nonisolated enum GameCategory: Hashable, Sendable {
     }
 }
 
-nonisolated struct Game: Hashable, Sendable {
+nonisolated struct Game: Hashable, Sendable, Codable {
     let id: String
     let title: String
     let platform: Platform
