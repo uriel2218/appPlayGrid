@@ -6,6 +6,7 @@ protocol LoginView: AnyObject {
     func setLoginButtonEnabled(_ isEnabled: Bool)
     func showLoading()
     func hideLoading()
+    func manageLoader(_ isLoading: Bool)
     func showErrorAlert(message: String)
 }
 
@@ -47,13 +48,16 @@ final class LoginPresenter {
         }
         
         view?.showLoading()
+        view?.manageLoader(true)
         Task {
             do {
                 _ = try await authRepository.signIn(email: email, password: password)
                 view?.hideLoading()
+                view?.manageLoader(false)
                 onLoginSuccess()
             } catch {
                 view?.hideLoading()
+                view?.manageLoader(false)
                 let errorMessage = (error as? AuthError)?.errorDescription ?? error.localizedDescription
                 view?.showErrorAlert(message: errorMessage)
             }

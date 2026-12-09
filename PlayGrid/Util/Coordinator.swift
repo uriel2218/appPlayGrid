@@ -10,9 +10,14 @@ final class AppCoordinator {
     }
     
     func start() {
-        let viewController = factory.makeWelcomeViewController { [weak self] in
-            self?.showLogin()
-        }
+        let viewController = factory.makeWelcomeViewController(
+            onShowLogin: { [weak self] in
+                self?.showLogin()
+            },
+            onShowSignUp: { [weak self] in
+                self?.showSignUp()
+            }
+        )
         navigationController.viewControllers = [viewController]
     }
     
@@ -22,11 +27,19 @@ final class AppCoordinator {
         }
         navigationController.pushViewController(viewController, animated: true)
     }
+    
+    private func showSignUp() {
+        let viewController = factory.makeSignUpViewController { [weak self] in
+            print("SignUp success")
+        }
+        navigationController.pushViewController(viewController, animated: true)
+    }
 }
 
 protocol ViewControllerFactory {
-    func makeWelcomeViewController(onShowLogin: @escaping () -> Void) -> UIViewController
+    func makeWelcomeViewController(onShowLogin: @escaping () -> Void, onShowSignUp: @escaping () -> Void) -> UIViewController
     func makeLoginViewController(onLoginSuccess: @escaping () -> Void) -> UIViewController
+    func makeSignUpViewController(onSignUpSuccess: @escaping () -> Void) -> UIViewController
 }
 
 final class AppDIContainer: ViewControllerFactory {
@@ -36,8 +49,8 @@ final class AppDIContainer: ViewControllerFactory {
         self.authRepository = authRepository
     }
     
-    func makeWelcomeViewController(onShowLogin: @escaping () -> Void) -> UIViewController {
-        let presenter = WelcomePresenterImplementation(onShowLogin: onShowLogin)
+    func makeWelcomeViewController(onShowLogin: @escaping () -> Void, onShowSignUp: @escaping () -> Void) -> UIViewController {
+        let presenter = WelcomePresenterImplementation(onShowLogin: onShowLogin, onShowSignUp: onShowSignUp)
         return WelcomeViewController(presenter: presenter)
     }
     
@@ -45,5 +58,10 @@ final class AppDIContainer: ViewControllerFactory {
         let validator = LoginValidator()
         let presenter = LoginPresenter(authRepository: authRepository, validator: validator, onLoginSuccess: onLoginSuccess)
         return LoginViewController(presenter: presenter)
+    }
+    
+    func makeSignUpViewController(onSignUpSuccess: @escaping () -> Void) -> UIViewController {
+        let presenter = SignUpPresenter(onSignUpSuccess: onSignUpSuccess)
+        return SignUpViewController(presenter: presenter)
     }
 }

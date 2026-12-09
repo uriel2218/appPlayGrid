@@ -2,28 +2,24 @@
 //  SignUpViewController.swift
 //  PlayGrid
 //
-//  Created by Mac Book  Air 4 on 29/09/26.
-//
 
 import UIKit
 
 class SignUpViewController: UIViewController {
 
+    private let presenter: SignUpPresenterProtocol?
+
+    init(presenter: SignUpPresenterProtocol? = nil) {
+        self.presenter = presenter
+        super.init(nibName: "SignUpViewController", bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        self.presenter = nil
+        super.init(coder: coder)
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
     }
-
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }
