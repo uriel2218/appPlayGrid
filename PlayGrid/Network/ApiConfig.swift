@@ -1,36 +1,17 @@
+//
+//  ApiConfig.swift
+//  PlayGrid
+//
+
 import Foundation
 
 struct ApiConfig {
-    let baseUrl: URL
-    let timeout: TimeInterval
-    let isLogginENabled: Bool
+    static var baseURL: String = "https://us-central1-playgrid-f16fa.cloudfunctions.net/api"
+    static var timeoutInterval: TimeInterval = 30.0
     
-    init(baseURL: URL,
-         timeout: TimeInterval = 30,
-         isLogginENabled: Bool = false) {
-        self.baseUrl = baseURL
-        self.timeout = timeout
-        self.isLogginENabled = isLogginENabled
-    }
-}
-
-extension ApiConfig {
-    static let projectID = "playgrid-f16fa"
-    static let region = "us-central1"
-    
-    static var production: ApiConfig {
-        return .init(baseURL: URL(string: "https://us-central1-\(projectID).cloudfunctions.net/api")!, isLogginENabled: false)
-    }
-    
-    static var emulator: ApiConfig {
-        return .init(baseURL: URL(string: "http://localhost:5001/\(projectID)/\(region)/api")!, isLogginENabled: true)
-    }
-    
-    static var isDebugBuild: Bool {
-        #if DEBUG
-        return true
-        #else
-        return false
-        #endif
-    }
+    #if DEBUG
+    static var isLoggingEnabled: Bool = true
+    #else
+    static var isLoggingEnabled: Bool = false
+    #endif
 }

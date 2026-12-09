@@ -2,27 +2,26 @@
 //  AuthError.swift
 //  PlayGrid
 //
-//  Created by Macbook Air 5 on 03/11/26.
-//
 
 import Foundation
 
-enum AuthError: LocalizedError{
+enum AuthError: LocalizedError, Equatable {
     case invalidCredentials
+    case emailAlreadyInUse
     case emaiAlreadyInUse
     case network
-    case unknown(Message)
+    case unknown(message: String)
     
-    var errorDescription: String?{
+    var errorDescription: String? {
         switch self {
-            case .invalidCredentials:
+        case .invalidCredentials:
             return "Invalid credentials"
-        case .emaiAlreadyInUse:
+        case .emailAlreadyInUse, .emaiAlreadyInUse:
             return "Email already in use"
         case .network:
             return "Network error"
-        case .unknown:
-            return "Unknown error"
+        case .unknown(let message):
+            return message
         }
     }
 }
