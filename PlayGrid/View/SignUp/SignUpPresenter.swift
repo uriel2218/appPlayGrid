@@ -2,7 +2,16 @@
 //  SignUpPresenter.swift
 //  PlayGrid
 //
-//  Created by Macbook Air 5 on 17/11/26.
-//
 
 import Foundation
+
+protocol SignUpPresenterProtocol: AnyObject {
+}
+
+final class SignUpPresenter: SignUpPresenterProtocol {
+    private let onSignUpSuccess: () -> Void
+    
+    init(onSignUpSuccess: @escaping () -> Void) {
+        self.onSignUpSuccess = onSignUpSuccess
+    }
+}

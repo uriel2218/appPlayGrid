@@ -4,8 +4,8 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var emailTextField: UITextField!
     @IBOutlet weak var passwordTextField: UITextField!
     @IBOutlet weak var loginButton: UIButton!
-    @IBOutlet weak var passwordErrorLabel: UILabel!
-    @IBOutlet weak var emailErrorLabel: UILabel!
+    @IBOutlet weak var passwordErrorLabel: UILabel?
+    @IBOutlet weak var emailErrorLabel: UILabel?
     private let presenter: LoginPresenter
     
     init(presenter: LoginPresenter) {
@@ -19,67 +19,46 @@ class LoginViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        presenter.view = self
         setupView()
     }
     
     func setupView() {
-        emailTextField.delegate = self
-        passwordTextField.delegate = self
+        emailTextField?.delegate = self
+        passwordTextField?.delegate = self
         
-        emailTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
-        passwordTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
-        
+        emailTextField?.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
+        passwordTextField?.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
     }
     
     @objc private func textDidChange() {
-        presenter.fieldsDidChange(email: emailTextField.text ?? "",
-                                  password: passwordTextField.text ?? "")
+        presenter.fieldsDidChange(email: emailTextField?.text ?? "",
+                                  password: passwordTextField?.text ?? "")
     }
 
     @IBAction func requestLogin(_ sender: UIButton) {
-        presenter.requestLogin(email: emailTextField.text ?? "", password: passwordTextField.text ?? "")
+        presenter.requestLogin(email: emailTextField?.text ?? "", password: passwordTextField?.text ?? "")
     }
-    
 }
 
-
-/*
- extension LoginViewController: LoginView {
-     func showEmailError(message: String?) {
-         
-     }
-     
-     func showPasswordError(message: String?) {
-         
-     }
-     
-     func setLoginButtonEnabled(_ isEnabled: Bool) {
-         loginButton.isEnabled = isEnabled
-     }
-     
-     func manageLoader(_ isLoading: Bool) {
-         isLoading ? showLoader() : hideLoader()
-     }
- }
- */
- 
 extension LoginViewController: LoginView {
     func showEmailError(message: String?) {
-        
+        emailErrorLabel?.text = message
+        emailErrorLabel?.isHidden = (message == nil || message?.isEmpty == true)
     }
     
     func showPasswordError(message: String?) {
-        
+        passwordErrorLabel?.text = message
+        passwordErrorLabel?.isHidden = (message == nil || message?.isEmpty == true)
     }
     
     func setLoginButtonEnabled(_ isEnabled: Bool) {
-        loginButton.isEnabled = isEnabled
+        loginButton?.isEnabled = isEnabled
     }
     
     func manageLoader(_ isLoading: Bool) {
-            isLoading ? showLoader() : hideLoader()
+        isLoading ? showLoader() : hideLoader()
     }
-    
 }
 
 extension LoginViewController: UITextFieldDelegate {
@@ -91,6 +70,3 @@ extension LoginViewController: UITextFieldDelegate {
         }
     }
 }
-
-
-// SE NECESITAN ARREGLAR ERRORES en @IBAction func requestLogin(_ sender: UIButton)
