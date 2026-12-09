@@ -23,24 +23,25 @@ extension UIViewController {
         return nil
     }
 
-    private func targetContainerView() -> UIView {
-        return tabBarController?.view ?? navigationController?.view ?? view
+    private func targetHostViewController() -> UIViewController {
+        return tabBarController ?? navigationController ?? self
     }
 
     func showLoader() {
         guard findLoaderView() == nil else { return }
         
-        let container = targetContainerView()
+        let host = targetHostViewController()
+        let container = host.view!
         let loaderVC = LoaderViewController()
         
-        addChild(loaderVC)
+        host.addChild(loaderVC)
         loaderVC.view.frame = container.bounds
         loaderVC.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         loaderVC.view.tag = loaderTag
         loaderVC.view.alpha = 0
         
         container.addSubview(loaderVC.view)
-        loaderVC.didMove(toParent: self)
+        loaderVC.didMove(toParent: host)
         
         UIView.animate(withDuration: 0.2) {
             loaderVC.view.alpha = 1
@@ -48,24 +49,30 @@ extension UIViewController {
     }
     
     func hideLoader() {
-        let container = targetContainerView()
+        let hosts: [UIViewController] = [self, navigationController, tabBarController].compactMap { $0 }
         var loaderViews: [UIView] = []
-        if let v = container.viewWithTag(loaderTag) { loaderViews.append(v) }
-        if let v = view.viewWithTag(loaderTag), !loaderViews.contains(v) { loaderViews.append(v) }
-        if let v = navigationController?.view.viewWithTag(loaderTag), !loaderViews.contains(v) { loaderViews.append(v) }
-        if let v = tabBarController?.view.viewWithTag(loaderTag), !loaderViews.contains(v) { loaderViews.append(v) }
+        for host in hosts {
+            if let v = host.view.viewWithTag(loaderTag), !loaderViews.contains(v) {
+                loaderViews.append(v)
+            }
+        }
         
-        guard !loaderViews.isEmpty else { return }
+        let loaderChildren = hosts.flatMap { host in
+            host.children.filter { $0 is LoaderViewController }
+        }
+        
+        guard !loaderViews.isEmpty || !loaderChildren.isEmpty else { return }
         
         UIView.animate(withDuration: 0.2, animations: {
             loaderViews.forEach { $0.alpha = 0 }
         }, completion: { _ in
+            loaderChildren.forEach { child in
+                child.willMove(toParent: nil)
+                child.view.removeFromSuperview()
+                child.removeFromParent()
+            }
             loaderViews.forEach { v in
                 v.removeFromSuperview()
-            }
-            self.children.filter { $0 is LoaderViewController }.forEach { child in
-                child.willMove(toParent: nil)
-                child.removeFromParent()
             }
         })
     }
