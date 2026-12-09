@@ -47,7 +47,7 @@ final class AppDIContainer: ViewControllerFactory {
     
     func makeLoginViewController(onLoginSuccess: @escaping () -> Void) -> UIViewController {
         let validator = LoginValidator()
-        let presenter = LoginPresenter(onLoginSuccess: onLoginSuccess, validator: validator)
+        let presenter = LoginPresenter(onLoginSuccess: onLoginSuccess, validator: validator, authRepository: AuthRepository.shared)
             
         return LoginViewController(presenter: presenter)
     }

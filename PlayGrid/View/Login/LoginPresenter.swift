@@ -4,7 +4,7 @@ protocol LoginView: AnyObject {
     func showEmailError(message: String?)
     func showPasswordError(message: String?)
     func setLoginButtonEnabled(_ isEnabled: Bool)
-    func manageLoader(_ isLoading: Bool)}
+    func manageLoader(_ isLoading: Bool)
 }
 
 final class LoginPresenter {
@@ -15,9 +15,10 @@ final class LoginPresenter {
     
     init(onLoginSuccess: @escaping () -> Void,
          validator: LoginValidatorProtocol,
-    authRepository: AuthRepositoryProtocol) {
+         authRepository: AuthRepositoryProtocol) {
         self.onLoginSuccess = onLoginSuccess
         self.validator = validator
+        self.authRepository = authRepository
     }
     
     func emailDidEndEditing(_ email: String) {
@@ -38,18 +39,13 @@ final class LoginPresenter {
         Task { @MainActor [weak self] in
             guard let self = self else { return }
             do {
-                let user = try await self.authRepository.signUp(email: <#T##String#>, password: password)
+                _ = try await self.authRepository.login(email: email, password: password)
                 self.view?.manageLoader(false)
                 self.onLoginSuccess()
             } catch {
                 self.view?.manageLoader(false)
-                self.view?.showEmailError(message: error.localizedDescription )
+                self.view?.showEmailError(message: error.localizedDescription)
             }
-
         }
     }
 }
-
-//SE NECESITAN ARREGLAR ERRORES
-
-// password : password para nosotros es String

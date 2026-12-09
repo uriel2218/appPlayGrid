@@ -37,11 +37,7 @@ class LoginViewController: UIViewController {
     }
 
     @IBAction func requestLogin(_ sender: UIButton) {
-<<<<<<< HEAD
-        presenter.requestLogin(email: emailTextField.text ?? "", password: passwordTextField.text ?? "".text)
-=======
-            presenter.requestLogin()
->>>>>>> 66454d1415597a333433a87754efc8aba4962383
+        presenter.requestLogin(email: emailTextField.text ?? "", password: passwordTextField.text ?? "")
     }
     
 }
