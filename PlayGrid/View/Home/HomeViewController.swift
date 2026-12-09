@@ -7,11 +7,11 @@ import UIKit
 
 final class HomeViewController: UIViewController {
 
-    private enum Section: Int {
+    nonisolated private enum Section: Int, Hashable, Sendable {
         case categories, featured, games
     }
 
-    private enum Item: Hashable {
+    nonisolated private enum Item: Hashable, Sendable {
         case category(CategoryItem)
         case featured(Game)
         case game(Game)

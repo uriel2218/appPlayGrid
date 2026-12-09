@@ -5,38 +5,6 @@ import FirebaseAuth
 import Firebase
 #endif
 
-public struct User {
-    public let uid: String
-    public let email: String?
-    public let displayName: String?
-    
-    public init(uid: String, email: String?, displayName: String? = nil) {
-        self.uid = uid
-        self.email = email
-        self.displayName = displayName
-    }
-}
-
-public enum AuthError: Error, LocalizedError, Equatable {
-    case invalidCredentials
-    case emailAlreadyInUse
-    case network
-    case unknown(String)
-    
-    public var errorDescription: String? {
-        switch self {
-        case .invalidCredentials:
-            return "Correo electrónico o contraseña incorrectos."
-        case .emailAlreadyInUse:
-            return "El correo electrónico ya está registrado."
-        case .network:
-            return "Error de conexión de red. Intenta nuevamente."
-        case .unknown(let message):
-            return message
-        }
-    }
-}
-
 public protocol FirebaseAuthRepositoryProtocol {
     var currentUser: User? { get }
     func signIn(email: String, password: String) async throws -> User

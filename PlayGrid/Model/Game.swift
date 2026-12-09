@@ -5,14 +5,14 @@
 
 import Foundation
 
-enum Platform: String, CaseIterable {
+nonisolated enum Platform: String, CaseIterable, Hashable, Sendable {
     case playStation = "PS5"
     case xbox = "Xbox"
     case nintendoSwitch = "Switch"
     case pc = "PC"
 }
 
-enum Genre: String, CaseIterable {
+nonisolated enum Genre: String, CaseIterable, Hashable, Sendable {
     case action = "Acción"
     case adventure = "Aventura"
     case sports = "Deportes"
@@ -21,7 +21,7 @@ enum Genre: String, CaseIterable {
     case strategy = "Estrategia"
 }
 
-enum GameCategory: Hashable {
+nonisolated enum GameCategory: Hashable, Sendable {
     case all
     case genre(Genre)
 
@@ -33,7 +33,7 @@ enum GameCategory: Hashable {
     }
 }
 
-struct Game: Hashable {
+nonisolated struct Game: Hashable, Sendable {
     let id: String
     let title: String
     let platform: Platform
@@ -50,14 +50,16 @@ struct Game: Hashable {
         return price * Double(100 - discountPercent) / 100
     }
 
-    var formattedPrice: String { Game.format(finalPrice) }
-    var formattedOriginalPrice: String { Game.format(price) }
+    @MainActor var formattedPrice: String { Game.format(finalPrice) }
+    @MainActor var formattedOriginalPrice: String { Game.format(price) }
     var formattedRating: String { String(format: "%.1f", rating) }
 
+    @MainActor
     static func format(_ amount: Double) -> String {
         priceFormatter.string(from: NSNumber(value: amount)) ?? "$\(Int(amount))"
     }
 
+    @MainActor
     private static let priceFormatter: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency

@@ -25,7 +25,7 @@ final class LoaderViewController: UIViewController {
     }
     
     private func setupView() {
-        let container = animationContainer ?? view
+        guard let container = animationContainer ?? view else { return }
         
         #if canImport(Lottie)
         let animation = LottieAnimation.named("loader")

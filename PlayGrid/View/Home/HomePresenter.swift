@@ -5,7 +5,7 @@
 
 import Foundation
 
-struct CategoryItem: Hashable {
+nonisolated struct CategoryItem: Hashable, Sendable {
     let category: GameCategory
     let isSelected: Bool
 }

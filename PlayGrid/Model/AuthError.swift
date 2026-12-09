@@ -5,21 +5,20 @@
 
 import Foundation
 
-enum AuthError: LocalizedError, Equatable {
+public enum AuthError: Error, LocalizedError, Equatable {
     case invalidCredentials
     case emailAlreadyInUse
-    case emaiAlreadyInUse
     case network
-    case unknown(message: String)
+    case unknown(String)
     
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .invalidCredentials:
-            return "Invalid credentials"
-        case .emailAlreadyInUse, .emaiAlreadyInUse:
-            return "Email already in use"
+            return "Correo electrónico o contraseña incorrectos."
+        case .emailAlreadyInUse:
+            return "El correo electrónico ya está registrado."
         case .network:
-            return "Network error"
+            return "Error de conexión de red. Intenta nuevamente."
         case .unknown(let message):
             return message
         }
