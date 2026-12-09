@@ -1,5 +1,4 @@
-const functions = require('firebase-functions');
+const { onRequest } = require('firebase-functions/v2/https');
 const app = require('./src/app');
 
-// Exporta la aplicación Express como una Cloud Function de Firebase con el nombre "api"
-exports.api = functions.https.onRequest(app);
+exports.api = onRequest({ region: 'us-central1', cors: true }, app);
