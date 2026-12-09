@@ -22,6 +22,7 @@ final class HomeViewController: UIViewController {
     private var dataSource: UICollectionViewDiffableDataSource<Section, Item>!
     private let searchController = UISearchController(searchResultsController: nil)
     private let emptyLabel = UILabel()
+    private let refreshControl = UIRefreshControl()
     private var gamesSectionTitle = "Populares"
     private var cartBarButton: UIBarButtonItem!
 
@@ -78,6 +79,8 @@ final class HomeViewController: UIViewController {
         collectionView.backgroundColor = .clear
         collectionView.delegate = self
         collectionView.keyboardDismissMode = .onDrag
+        collectionView.refreshControl = refreshControl
+        refreshControl.addTarget(self, action: #selector(handleRefresh), for: .valueChanged)
         collectionView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(collectionView)
         NSLayoutConstraint.activate([
@@ -91,6 +94,10 @@ final class HomeViewController: UIViewController {
         emptyLabel.textColor = .secondaryLabel
         emptyLabel.textAlignment = .center
         emptyLabel.numberOfLines = 0
+    }
+
+    @objc private func handleRefresh() {
+        presenter.didPullToRefresh()
     }
 
     private func makeLayout() -> UICollectionViewLayout {
@@ -229,6 +236,30 @@ extension HomeViewController: HomeView {
 
         emptyLabel.text = viewModel.emptyMessage
         collectionView.backgroundView = viewModel.emptyMessage == nil ? nil : emptyLabel
+    }
+
+    func setLoading(_ isLoading: Bool) {
+        if isLoading {
+            showLoader()
+        } else {
+            hideLoader()
+            if refreshControl.isRefreshing {
+                refreshControl.endRefreshing()
+            }
+        }
+    }
+
+    func showError(message: String) {
+        let alert = UIAlertController(
+            title: "Error al cargar catálogo",
+            message: message,
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Reintentar", style: .default) { [weak self] _ in
+            self?.presenter.didPullToRefresh()
+        })
+        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
+        present(alert, animated: true)
     }
 }
 

@@ -21,11 +21,14 @@ struct HomeViewModel {
 
 protocol HomeView: AnyObject {
     func display(_ viewModel: HomeViewModel)
+    func setLoading(_ isLoading: Bool)
+    func showError(message: String)
 }
 
 protocol HomePresenter: AnyObject {
     var view: HomeView? { get set }
     func viewDidLoad()
+    func didPullToRefresh()
     func didSelectCategory(_ category: GameCategory)
     func didSearch(_ text: String)
     func didSelectGame(_ game: Game)
@@ -43,6 +46,7 @@ final class HomePresenterImplementation: HomePresenter {
     private var allGames: [Game] = []
     private var selectedCategory: GameCategory = .all
     private var searchText = ""
+    private var isFetching = false
 
     init(repository: GameRepository,
          cart: CartStoreProtocol,
@@ -58,12 +62,11 @@ final class HomePresenterImplementation: HomePresenter {
         cart.observe(self) { [weak self] in
             self?.updateView()
         }
-        repository.fetchGames { [weak self] games in
-            DispatchQueue.main.async {
-                self?.allGames = games
-                self?.updateView()
-            }
-        }
+        loadGames(showBlockingLoader: true)
+    }
+
+    func didPullToRefresh() {
+        loadGames(showBlockingLoader: false)
     }
 
     func didSelectCategory(_ category: GameCategory) {
@@ -83,6 +86,29 @@ final class HomePresenterImplementation: HomePresenter {
 
     func didTapCart() {
         onShowCart()
+    }
+
+    private func loadGames(showBlockingLoader: Bool) {
+        guard !isFetching else { return }
+        isFetching = true
+        if showBlockingLoader {
+            view?.setLoading(true)
+        }
+
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer {
+                self.isFetching = false
+                self.view?.setLoading(false)
+            }
+            do {
+                self.allGames = try await self.repository.fetchGames()
+                self.updateView()
+            } catch {
+                self.updateView()
+                self.view?.showError(message: error.localizedDescription)
+            }
+        }
     }
 
     private func updateView() {
@@ -111,12 +137,21 @@ final class HomePresenterImplementation: HomePresenter {
             title = "Populares"
         }
 
+        let emptyText: String?
+        if games.isEmpty {
+            emptyText = allGames.isEmpty
+                ? "No se pudieron cargar los videojuegos.\nDesliza hacia abajo para reintentar."
+                : "No encontramos juegos.\nIntenta con otra búsqueda."
+        } else {
+            emptyText = nil
+        }
+
         view?.display(HomeViewModel(
             categories: categories,
             featured: isFiltering ? [] : allGames.filter { $0.isFeatured },
             games: games,
             gamesSectionTitle: title,
-            emptyMessage: games.isEmpty ? "No encontramos juegos.\nIntenta con otra búsqueda." : nil,
+            emptyMessage: emptyText,
             cartCount: cart.count
         ))
     }

@@ -16,7 +16,9 @@ struct CartViewModel {
 
 protocol CartView: AnyObject {
     func display(_ viewModel: CartViewModel)
-    func showCheckoutUnavailable(total: String)
+    func setLoading(_ isLoading: Bool)
+    func showOrderConfirmation(order: Order)
+    func showError(message: String)
 }
 
 protocol CartPresenter: AnyObject {
@@ -32,15 +34,22 @@ final class CartPresenterImplementation: CartPresenter {
     weak var view: CartView?
 
     private let cart: CartStoreProtocol
+    private let orderRepository: OrderRepositoryProtocol
     private let onSelectGame: (Game) -> Void
     private let onExplore: () -> Void
+    private let onOrderCompleted: ((Order) -> Void)?
+    private var isProcessingCheckout = false
 
     init(cart: CartStoreProtocol,
+         orderRepository: OrderRepositoryProtocol = OrderRepository(),
          onSelectGame: @escaping (Game) -> Void,
-         onExplore: @escaping () -> Void) {
+         onExplore: @escaping () -> Void,
+         onOrderCompleted: ((Order) -> Void)? = nil) {
         self.cart = cart
+        self.orderRepository = orderRepository
         self.onSelectGame = onSelectGame
         self.onExplore = onExplore
+        self.onOrderCompleted = onOrderCompleted
     }
 
     func viewDidLoad() {
@@ -59,8 +68,26 @@ final class CartPresenterImplementation: CartPresenter {
     }
 
     func didTapCheckout() {
-        // TODO: conectar con el endpoint de compras / transacciones.
-        view?.showCheckoutUnavailable(total: Game.format(cart.total))
+        guard !isProcessingCheckout, !cart.games.isEmpty else { return }
+        isProcessingCheckout = true
+        let gameIds = cart.games.map(\.id)
+        view?.setLoading(true)
+
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer {
+                self.isProcessingCheckout = false
+                self.view?.setLoading(false)
+            }
+            do {
+                let order = try await self.orderRepository.createOrder(gameIds: gameIds)
+                self.cart.removeAll()
+                self.view?.showOrderConfirmation(order: order)
+                self.onOrderCompleted?(order)
+            } catch {
+                self.view?.showError(message: error.localizedDescription)
+            }
+        }
     }
 
     func didTapExplore() {

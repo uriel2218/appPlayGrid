@@ -209,10 +209,26 @@ extension CartViewController: CartView {
         summaryView.isHidden = viewModel.isEmpty
     }
 
-    func showCheckoutUnavailable(total: String) {
+    func setLoading(_ isLoading: Bool) {
+        isLoading ? showLoader() : hideLoader()
+    }
+
+    func showOrderConfirmation(order: Order) {
+        let countText = order.items.count == 1 ? "1 videojuego" : "\(order.items.count) videojuegos"
+        let totalFormatted = Game.format(order.total)
         let alert = UIAlertController(
-            title: "Pago en construcción",
-            message: "El total de tu compra es \(total). El pago todavía no está disponible.",
+            title: "¡Compra realizada!",
+            message: "Orden \(order.orderNumber)\n\(countText) · Total: \(totalFormatted)\n\nPuedes ver tus compras en la pestaña Perfil.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Aceptar", style: .default))
+        present(alert, animated: true)
+    }
+
+    func showError(message: String) {
+        let alert = UIAlertController(
+            title: "Error al procesar compra",
+            message: message,
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: "Aceptar", style: .default))
