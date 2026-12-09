@@ -21,6 +21,8 @@ class WelcomeViewController: UIViewController {
     }
 
     private func setupButtons() {
+        loginButton?.setTitle("Iniciar sesión", for: .normal)
+        signUpButton?.setTitle("Registrarse", for: .normal)
         loginButton?.isEnabled = true
         loginButton?.isUserInteractionEnabled = true
         signUpButton?.isEnabled = true

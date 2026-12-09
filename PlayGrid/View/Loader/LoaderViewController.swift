@@ -4,10 +4,20 @@ import Lottie
 #endif
 
 final class LoaderViewController: UIViewController {
+    @IBOutlet weak var animationContainer: UIView!
+    
     #if canImport(Lottie)
     private var animationView: LottieAnimationView?
     #endif
     private var activityIndicator: UIActivityIndicatorView?
+    
+    init() {
+        super.init(nibName: "LoaderViewController", bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -15,7 +25,7 @@ final class LoaderViewController: UIViewController {
     }
     
     private func setupView() {
-        view.backgroundColor = UIColor.black.withAlphaComponent(0.4)
+        let container = animationContainer ?? view
         
         #if canImport(Lottie)
         let animation = LottieAnimation.named("loader")
@@ -24,12 +34,12 @@ final class LoaderViewController: UIViewController {
         lottieView.contentMode = .scaleAspectFit
         lottieView.loopMode = .loop
         
-        view.addSubview(lottieView)
+        container.addSubview(lottieView)
         NSLayoutConstraint.activate([
-            lottieView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            lottieView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            lottieView.widthAnchor.constraint(equalToConstant: 120),
-            lottieView.heightAnchor.constraint(equalToConstant: 120)
+            lottieView.topAnchor.constraint(equalTo: container.topAnchor),
+            lottieView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            lottieView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            lottieView.trailingAnchor.constraint(equalTo: container.trailingAnchor)
         ])
         
         lottieView.play()
@@ -38,10 +48,10 @@ final class LoaderViewController: UIViewController {
         let indicator = UIActivityIndicatorView(style: .large)
         indicator.color = .white
         indicator.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(indicator)
+        container.addSubview(indicator)
         NSLayoutConstraint.activate([
-            indicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            indicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            indicator.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            indicator.centerYAnchor.constraint(equalTo: container.centerYAnchor)
         ])
         indicator.startAnimating()
         self.activityIndicator = indicator

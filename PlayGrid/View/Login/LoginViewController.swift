@@ -44,6 +44,14 @@ class LoginViewController: UIViewController {
         view.endEditing(true)
         presenter.login(email: emailTextField?.text ?? "", password: passwordTextField?.text ?? "")
     }
+    
+    @IBAction func forgotPasswordTapped(_ sender: UIButton) {
+        presenter.forgotPasswordTapped()
+    }
+    
+    @IBAction func signUpTapped(_ sender: UIButton) {
+        presenter.signUpTapped()
+    }
 }
 
 extension LoginViewController: LoginView {
